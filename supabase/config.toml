@@ -1,0 +1,33 @@
+# Supabase CLI config. Only what this project sets; everything else uses the CLI defaults.
+# Reference: https://supabase.com/docs/guides/local-development/cli/config
+project_id = "likeness-guard"
+
+[db]
+major_version = 17
+
+[edge_runtime]
+enabled = true
+deno_version = 2
+
+# Likeness Guard functions check their own auth: a session token (login, api)
+# or the x-cron-secret header (engine functions). No Supabase JWT is involved.
+[functions.login]
+verify_jwt = false
+
+[functions.api]
+verify_jwt = false
+
+[functions.scan]
+verify_jwt = false
+
+[functions.process]
+verify_jwt = false
+
+[functions.cases]
+verify_jwt = false
+
+[functions.watcher]
+verify_jwt = false
+
+[functions.investigate]
+verify_jwt = false

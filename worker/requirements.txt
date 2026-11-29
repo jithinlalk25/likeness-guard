@@ -1,0 +1,8 @@
+# Runtime dependencies of the image worker (Python 3.12). pdqhash builds from source on Linux (needs g++).
+numpy==2.5.5
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+onnxruntime==1.32.0
+pdqhash==0.2.8
+httpx==0.28.1
+fastapi==0.165.0

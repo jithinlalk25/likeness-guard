@@ -1,0 +1,60 @@
+# Runs the engine unit tests and checks the dashboard on pushes to master and on pull requests.
+# No secrets: the tests need no API keys, and the few DB-only tests skip themselves
+# when SUPABASE_DB_URL is unset. Nothing is deployed from here.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deno:
+    name: Engine tests (Deno)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: supabase/functions
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.6
+      - name: deno test
+        run: deno test -A --no-lock
+
+  web:
+    name: Dashboard (lint, types, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx eslint .
+      # tsc needs the route types (LayoutProps, PageProps) that Next.js generates.
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      - run: npx next build

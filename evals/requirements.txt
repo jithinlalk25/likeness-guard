@@ -1,0 +1,9 @@
+# Eval runner (Python 3.12). Image libraries match ../worker/requirements.txt so PDQ is computed
+# with the worker's own code (worker/pipeline.py: decode + pdq).
+numpy==2.5.5
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+onnxruntime==1.32.0
+pdqhash==0.2.8
+httpx==0.28.1
+psycopg[binary]==3.2.12

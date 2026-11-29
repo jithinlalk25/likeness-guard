@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+supabase/functions/.env
+supabase/.temp/
+
+# private data: never commit
+evals/data/
+fixtures/
+*.local.json
+
+# build output
+node_modules/
+.next/
+out/
+__pycache__/
+.venv/
+*.onnx
+.DS_Store
+
+# local Claude Code settings
+.claude/settings.local.json
+.ruff_cache/
+.models/
